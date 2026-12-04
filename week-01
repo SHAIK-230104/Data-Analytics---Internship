@@ -147,3 +147,60 @@ Missing values in datasets often appear as empty cells, `"NA"`, `"N/A"`, `"null"
 | West | ₹1,38,400 |
 | **Grand Total** | **₹5,31,200** |
 
+---------------------------
+
+# Question 3: Calculate mean, median, and mode using Excel formulas
+
+## Formulas & Sample Output (Range `B2:B11`)
+
+Assuming your numeric values (for example, order amounts `[1200, 1500, 1800, 1500, 2200, 2500, 1500, 3000, 2800, 2000]`) are in cells `B2:B11`:
+
+| Metric | Excel Formula | Result (Sample `B2:B11`) | What It Measures |
+| :--- | :--- | :---: | :--- |
+| **Mean (Average)** | `=AVERAGE(B2:B11)` | `2,000` | Sum of all values divided by count (`20,000 / 10`) |
+| **Median (Middle)** | `=MEDIAN(B2:B11)` | `1,900` | Middle value after sorting (`(1,800 + 2,000) / 2`) |
+| **Mode (Most Frequent)** | `=MODE.SNGL(B2:B11)` | `1,500` | Value that appears most often (`1,500` appears `3` times) |
+
+## Detailed Answer
+
+1. **Mean (`=AVERAGE(B2:B11)`):**
+   - Click the cell where you want the average and type `=AVERAGE(B2:B11)`.
+   - Automatically ignores text and empty cells inside the range, though extreme high or low outliers can pull the average up or down.
+2. **Median (`=MEDIAN(B2:B11)`):**
+   - Click your target cell and type `=MEDIAN(B2:B11)`.
+   - Finds the exact midpoint when data is ordered from lowest to highest (or averages the two middle values when there is an even number of items), making it reliable when outliers exist.
+3. **Mode (`=MODE.SNGL(B2:B11)`):**
+   - Click your target cell and type `=MODE.SNGL(B2:B11)` (`=MODE(B2:B11)` also works in older Excel versions).
+   - Returns the most frequently occurring number; if no number repeats, Excel returns `#N/A`.
+
+
+-----------------------------
+
+
+# Question 4: Use conditional formatting to highlight top 10 sales
+
+## Sample Sales Table (Top 10 Highlighted via Conditional Formatting)
+
+| Rank | Order_ID | Sales (₹) | Top 10 Status |
+| :---: | :---: | :---: | :--- |
+| 1 | ORD-1006 | **₹66,000** | Highlighted (Top 10) |
+| 2 | ORD-1001 | **₹60,000** | Highlighted (Top 10) |
+| 3 | ORD-1004 | **₹60,000** | Highlighted (Top 10) |
+| 4 | ORD-1011 | **₹42,000** | Highlighted (Top 10) |
+| 5 | ORD-1010 | **₹36,000** | Highlighted (Top 10) |
+| 6 | ORD-1008 | **₹32,000** | Highlighted (Top 10) |
+| 7 | ORD-1009 | **₹30,800** | Highlighted (Top 10) |
+| 8 | ORD-1002 | **₹30,000** | Highlighted (Top 10) |
+| 9 | ORD-1007 | **₹30,000** | Highlighted (Top 10) |
+| 10 | ORD-1016 | **₹26,400** | Highlighted (Top 10) |
+| 11 | ORD-1013 | ₹25,200 | Not Highlighted |
+| 12 | ORD-1012 | ₹20,000 | Not Highlighted |
+| 13 | ORD-1014 | ₹16,200 | Not Highlighted |
+| 14 | ORD-1005 | ₹15,000 | Not Highlighted |
+| 15 | ORD-1015 | ₹13,600 | Not Highlighted |
+
+## Excel Steps & Rule Used
+1. Select the numeric sales range (for example, `C2:C16`, without the header).
+2. Go to **Home** -> **Conditional Formatting** -> **Top/Bottom Rules** -> **Top 10 Items...**.
+3. Keep the count set to **10**, pick a highlight format/color, and click **OK**.
+
