@@ -1,0 +1,149 @@
+# Question 1: Remove duplicates and handle missing values in a dataset
+
+## Data Cleaning Workflow Diagram
+
+```text
++-------------------------------------------------------------------------+
+|                    RAW DATASET (e.g., A1:E100)                          |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| STEP 1: REMOVE DUPLICATES                                               |
+|  - Select table/range -> Data tab -> Remove Duplicates                  |
+|  - Pick unique identifier columns (e.g., Order_ID) or All columns       |
+|  - Exact duplicate rows removed; keep first occurrence                    |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| STEP 2: DETECT MISSING VALUES (Blanks, NA, Null, "-", Spaces)            |
+|  - Apply Filter (Data -> Filter) and check "(Blanks)" in each column    |
+|  - Or press Ctrl + G -> Special -> Blanks to highlight empty cells      |
++------------------------------------+------------------------------------+
+                                     |
+                 +-------------------+-------------------+
+                 |                                       |
+                 v                                       v
++---------------------------------+     +---------------------------------+
+| NUMERICAL COLUMNS               |     | TEXT / CATEGORICAL COLUMNS      |
+| (Sales, Age, Marks, Price)      |     | (Region, Category, City)        |
++----------------+----------------+     +----------------+----------------+
+                 |                                       |
+         +-------+-------+                               |
+         |               |                               v
+         v               v               +---------------------------------+
+   [Skewed Data?]  [Normal Data?]        | Fill with "Unknown" or "N/A"    |
+    - Median         - Mean            | (or delete row if key ID is     |
+   (=MEDIAN())     (=AVERAGE())        |  missing and unrecoverable)     |
+                                       +---------------------------------+
+                                                       |
+                                                       v
++-------------------------------------------------------------------------+
+| STEP 3: FINAL VERIFICATION                                              |
+|  - No duplicate records, no unexpected blanks in key columns            |
+|  - Ready for Pivot Tables, Formulas, Conditional Formatting & Charts     |
++-------------------------------------------------------------------------+
+
+
+Here is **Question 1** in clean, clear English inside a single block so you can copy it directly into your [GitHub](https://github.com/SHAIK-230104/Data-Analytics---Internship) repository (`week-01/...`).
+
+```markdown
+# Question 1: Remove duplicates and handle missing values in a dataset
+
+## Data Cleaning Workflow Diagram
+
+```text
++-------------------------------------------------------------------------+
+|                    RAW DATASET (e.g., A1:E100)                          |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| STEP 1: REMOVE DUPLICATES                                               |
+|  - Select table/range -> Data tab -> Remove Duplicates                  |
+|  - Pick unique identifier columns (e.g., Order_ID) or All columns       |
+|  - Exact duplicate rows removed; keep first occurrence                    |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| STEP 2: DETECT MISSING VALUES (Blanks, NA, Null, "-", Spaces)            |
+|  - Apply Filter (Data -> Filter) and check "(Blanks)" in each column    |
+|  - Or press Ctrl + G -> Special -> Blanks to highlight empty cells      |
++------------------------------------+------------------------------------+
+                                     |
+                 +-------------------+-------------------+
+                 |                                       |
+                 v                                       v
++---------------------------------+     +---------------------------------+
+| NUMERICAL COLUMNS               |     | TEXT / CATEGORICAL COLUMNS      |
+| (Sales, Age, Marks, Price)      |     | (Region, Category, City)        |
++----------------+----------------+     +----------------+----------------+
+                 |                                       |
+         +-------+-------+                               |
+         |               |                               v
+         v               v               +---------------------------------+
+   [Skewed Data?]  [Normal Data?]        | Fill with "Unknown" or "N/A"    |
+    - Median         - Mean            | (or delete row if key ID is     |
+   (=MEDIAN())     (=AVERAGE())        |  missing and unrecoverable)     |
+                                       +---------------------------------+
+                                                       |
+                                                       v
++-------------------------------------------------------------------------+
+| STEP 3: FINAL VERIFICATION                                              |
+|  - No duplicate records, no unexpected blanks in key columns            |
+|  - Ready for Pivot Tables, Formulas, Conditional Formatting & Charts     |
++-------------------------------------------------------------------------+
+
+```
+
+## Detailed Answer
+
+### Part A: Removing Duplicates
+
+Duplicate records distort totals, counts, averages (`=AVERAGE(...)`), and Pivot Table summaries.
+
+1. **Select the Dataset:** Highlight the full data range or table including headers (for example, `A1:E100`).
+2. **Open Remove Duplicates:** Go to the **Data** tab on the ribbon and click **Remove Duplicates** under the **Data Tools** group.
+3. **Choose Columns Carefully:**
+* Check **Select All** if an entire row must match identically to be treated as a duplicate.
+* Uncheck **Select All** and select only a unique ID column (such as `Order_ID` or `Student_ID`) if you want to keep only the first entry per ID.
+
+
+4. **Confirm and Review:** Click **OK** and review the summary pop-up showing how many duplicate values were removed and how many unique values remain.
+
+### Part B: Handling Missing Values
+
+Missing values in datasets often appear as empty cells, `"NA"`, `"N/A"`, `"null"`, `"-"`, or stray spaces.
+
+1. **Detect Missing Values:**
+* **Filter Method:** Turn on **Data** -> **Filter** and open each column's filter dropdown to check for `(Blanks)`, `"NA"`, `"N/A"`, or dashes.
+* **Go To Special Method:** Press `Ctrl + G` (or `F5`) -> **Special** -> **Blanks** -> **OK** to select all blank cells at once.
+
+
+2. **Apply the Appropriate Treatment:**
+* **Numerical Columns (Sales, Revenue, Age, Scores):**
+* Use **Median** (`=MEDIAN(range)`) when the column has outliers or skewed values.
+* Use **Mean** (`=AVERAGE(range)`) when values are evenly distributed without extreme outliers.
+
+
+* **Text / Categorical Columns (Region, Category, Status):**
+* Replace missing labels with `"Unknown"` or `"Not Specified"` so categories remain clear during grouping and filtering.
+
+
+* **Bulk Fill Shortcut:** After selecting blank cells (`Ctrl + G` -> **Special** -> **Blanks** -> **OK**), type the replacement value or formula and press `Ctrl + Enter` to fill all selected blank cells simultaneously.
+* **Delete Incomplete Rows:** Remove rows where critical identifiers (such as `Transaction_ID`) or required fields are missing and cannot be recovered.
+
+----------------------
+
+# Question 2: Create a Pivot Table showing region-wise sales
+
+| Region | Total Sales (₹) |
+| :--- | :---: |
+| North | ₹1,31,000 |
+| South | ₹1,48,200 |
+| East | ₹1,13,600 |
+| West | ₹1,38,400 |
+| **Grand Total** | **₹5,31,200** |
+
