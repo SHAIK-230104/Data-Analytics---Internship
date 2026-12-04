@@ -201,6 +201,27 @@ Assuming your numeric values (for example, order amounts `[1200, 1500, 1800, 150
 
 ## Excel Steps & Rule Used
 1. Select the numeric sales range (for example, `C2:C16`, without the header).
+
+------------------------------
+
+# Question 5: Create a bar chart showing category-wise revenue
+
+## Category-Wise Revenue Table
+
+| Category | Revenue (₹) | Revenue Share (%) |
+| :--- | :---: | :---: |
+| Electronics | ₹2,28,000 | 42.9% |
+| Home & Kitchen | ₹1,21,200 | 22.8% |
+| Clothing | ₹1,17,200 | 22.1% |
+| Books & Stationery | ₹64,800 | 12.2% |
+| **Total Revenue** | **₹5,31,200** | **100.0%** |
+
+![Category-Wise Revenue Chart](category_wise_revenue_bar_chart.png)
+
+## Excel Steps for Bar Chart
+1. Select the **Category** and **Revenue (₹)** columns in your summary table.
+2. Go to **Insert** -> **Bar Chart** (or **Column Chart**) and pick a clean layout.
+3. Add a clear title (**Category-Wise Revenue (₹)**), axis labels, and data labels.
 2. Go to **Home** -> **Conditional Formatting** -> **Top/Bottom Rules** -> **Top 10 Items...**.
 3. Keep the count set to **10**, pick a highlight format/color, and click **OK**.
 
