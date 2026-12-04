@@ -1,0 +1,47 @@
+# Week 1: Data Analyst Internship Notes
+
+## 1. Introduction to Data Analysis
+- **Definition:** Data Analysis is the process of collecting, cleaning, organizing, transforming, and interpreting raw data to uncover patterns, answer business questions, and support data-driven decisions.
+- **Why Data Analysis Matters:** Helps organizations reduce guesswork, track performance, identify trends or anomalies, and improve efficiency across teams.
+- **Core Stages of the Data Analysis Workflow:**
+  1. **Define the Problem:** Clarify the business question, goal, and key metrics (`KPIs`) needed.
+  2. **Collect Data:** Gather data from spreadsheets, databases, surveys, files, or external sources.
+  3. **Clean Data:** Fix missing values, remove duplicate records, standardize formats, and check for outliers.
+  4. **Explore & Analyze:** Apply sorting, filtering, aggregations, formulas, and statistical summaries to find insights.
+  5. **Visualize & Communicate:** Present findings clearly using charts, tables, and concise takeaways for stakeholders.
+
+## 2. Excel Basics for Data Analysts
+- **Workbook & Worksheet Structure:**
+  - A **workbook** (`.xlsx` / `.csv`) contains one or more **worksheets** (tabs).
+  - Data is arranged in **rows** (horizontal, numbered `1, 2, 3...`), **columns** (vertical, labeled `A, B, C...`), and **cells** (intersection of row and column, such as `A1`, `B2`, `C10`).
+- **Data Types Commonly Handled:**
+  - **Text / Strings:** Names, categories, status labels, regions.
+  - **Numbers:** Quantities, prices, scores, percentages, totals.
+  - **Dates & Times:** Order dates, timestamps, durations.
+- **Spreadsheet Best Practices:**
+  - Use clear, descriptive column headers in the first row.
+  - Keep one data point per cell and avoid merged cells inside raw data tables.
+  - Avoid completely blank rows or columns inside a dataset so sorting and formulas work cleanly.
+  - Keep raw data intact and perform analysis or formulas in separate columns or sheets.
+  - Use dynamic formulas instead of manually hardcoding calculated numbers.
+
+## 3. Conditional Logic & the Excel `IF` Function
+- **Purpose:** Evaluates a logical condition and returns one value when the condition is `TRUE`, and another value when it is `FALSE`.
+- **Syntax:**
+  ```excel
+  =IF(logical_test, value_if_true, value_if_false)
+
+#EXAMPLES:-
+Pass / Fail Check:
+#Excel:-
+=IF(B2>=50, "Pass", "Fail")
+
+Sales Target Status:
+#Excel:-
+=IF(C2>=10000, "Target Met", "Below Target")
+
+Missing Value Check:
+Excel:-
+=IF(D2="", "Missing Data", "Available")
+
+
